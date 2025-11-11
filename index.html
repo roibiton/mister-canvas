@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mister-canvas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body onload="onInit()" onresize="onResize()">
+
+    <section class="controls">
+        <label for="brush-color">Brush Color:</label>
+        <input class="form-control-color" type="color" id="brush-color" value="#000000"
+            onchange="onBrushColorChange(event)">
+        <label for="brush-size">Brush Size:</label>
+        <select class="form-select form-select-sm" id="brush-size" onchange="onBrushSizeChange(event)">
+            <option value="2">2</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30">50</option>
+            <option value="40">100</option>
+        </select>
+        <label for="brush-shape">Brush Shape:</label>
+        <select class="form-select form-select-sm" id="brush-shape" onchange="onBrushShapeChange(event)">
+            <option value="square">Square</option>
+            <option value="circle">Circle</option>
+            <option value="triangle">Triangle</option>
+        </select>
+
+        <div class="emoji-buttons">
+            <button class="emoji-btn" onclick="onEmojiSelect(event, '😀')">😀</button>
+            <button class="emoji-btn" onclick="onEmojiSelect(event, '❤️')">❤️</button>
+            <button class="emoji-btn" onclick="onEmojiSelect(event, '🎉')">🎉</button>
+            <button class="emoji-btn" onclick="onEmojiSelect(event, '⭐')">⭐</button>
+            <button class="emoji-btn" onclick="onEmojiSelect(event, '🔥')">🔥</button>
+        </div>
+
+        <button class="clear-btn" onclick="clearCanvas()">Clear</button>
+    </section>
+
+    <div class="canvas-container">
+        <canvas width="400" height="400" onmousedown="onDown(event)" ontouchstart="onDown(event)" onmouseup="onUp()"
+            ontouchend="onUp()" onmousemove="onMove(event)" ontouchmove="onMove(event)"></canvas>
+    </div>
+
+    <section class="load-controls">
+        <a id="download" href="#" class="btn" onclick="downloadCanvas(this)" download="my-img.jpg"><i
+                class="fa-solid fa-cloud-arrow-down"></i></a>
+        <label for="upload"><i class="fa-solid fa-cloud-arrow-up"></i></label>
+        <input hidden type="file" id="upload" class="file-input btn" name="image" onchange="onImgInput(event)" />
+        <form method="POST" enctype="multipart/form-data" onsubmit="onShareImg(event)">
+            <button class="btn" type="submit"><i class="fa-solid fa-share-nodes"></i></button>
+        </form>
+    </section>
+    <button onclick="onSaveImgToGallery()">Save</button>
+
+    <section class="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-images">
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/9b24523c58.js" crossorigin="anonymous"></script>
+    <script src="js/storage.service.js"></script>
+    <script src="js/load-logic.js"></script>
+    <script src="js/canvas-service.js"></script>
+    <script src="js/canvas-controller.js"></script>
+</body>
+
+</html>
